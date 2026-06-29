@@ -8,14 +8,12 @@
         .controls { text-align: right; margin-bottom: 15px; }
         .btn { border: none; cursor: pointer; }
         
-        /* Pulsante "+" */
         .btn-add { 
             background: #28a745; color: white; border-radius: 50%; 
             width: 35px; height: 35px; font-weight: bold; font-size: 18px; 
             margin-top: 10px;
         }
         
-        /* Pulsante "X" rosso rotondo */
         .btn-del { 
             background: #dc3545; color: white; border-radius: 50%; 
             width: 25px; height: 25px; font-weight: bold; font-size: 14px;
@@ -43,12 +41,13 @@
                 <th>CdC</th><th>Descrizione CdC</th>
                 <th>Saldo Dare</th><th>Saldo Avere</th>
                 <th>Qtà Dare</th><th>Qtà Avere</th>
-                <th></th> </tr>
+                <th></th>
+            </tr>
         </thead>
         <tbody>
             <tr>
-                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto"></td>
-                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc"></td>
+                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto" readonly></td>
+                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc" readonly></td>
                 <td><input type="number"></td><td><input type="number"></td>
                 <td><input type="number"></td><td><input type="number"></td>
                 <td><button class="btn btn-del" onclick="eliminaRiga(this)">X</button></td>
@@ -79,8 +78,8 @@
             let tbody = document.querySelector("#tabellaMage tbody");
             let row = tbody.insertRow();
             row.innerHTML = `
-                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto"></td>
-                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc"></td>
+                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto" readonly></td>
+                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc" readonly></td>
                 <td><input type="number"></td><td><input type="number"></td>
                 <td><input type="number"></td><td><input type="number"></td>
                 <td><button class="btn btn-del" onclick="eliminaRiga(this)">X</button></td>`;
@@ -91,10 +90,10 @@
         function aggiornaDesc(input, tipo) {
             let val = input.value;
             let row = input.closest('tr');
-            if (db[val]) {
-                let target = tipo === 'conto' ? row.querySelector('.descConto') : row.querySelector('.descCdc');
-                target.value = db[val];
-            }
+            let target = tipo === 'conto' ? row.querySelector('.descConto') : row.querySelector('.descCdc');
+            
+            // Aggiorna se esiste, altrimenti svuota
+            target.value = db[val] || "";
         }
 
         function caricaDati() { alert("Dati inviati correttamente."); }
