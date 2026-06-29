@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Adjustment</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .controls { text-align: right; margin-bottom: 15px; }
+        .btn { border: none; cursor: pointer; }
+        
+        /* Pulsante "+" */
+        .btn-add { 
+            background: #28a745; color: white; border-radius: 50%; 
+            width: 35px; height: 35px; font-weight: bold; font-size: 18px; 
+            margin-top: 10px;
+        }
+        
+        /* Pulsante "X" rosso rotondo */
+        .btn-del { 
+            background: #dc3545; color: white; border-radius: 50%; 
+            width: 25px; height: 25px; font-weight: bold; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        
+        .btn-save { background: #007bff; color: white; padding: 8px 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 6px; }
+        input { width: 90%; border: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Adjustment</h2>
+
+    <div class="controls">
+        <button class="btn btn-save" onclick="caricaDati()">Carica Dati</button>
+    </div>
+
+    <table id="tabellaMage">
+        <thead>
+            <tr>
+                <th>Conto</th><th>Descrizione Conto</th>
+                <th>CdC</th><th>Descrizione CdC</th>
+                <th>Saldo Dare</th><th>Saldo Avere</th>
+                <th>Qtà Dare</th><th>Qtà Avere</th>
+                <th></th> </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto"></td>
+                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc"></td>
+                <td><input type="number"></td><td><input type="number"></td>
+                <td><input type="number"></td><td><input type="number"></td>
+                <td><button class="btn btn-del" onclick="eliminaRiga(this)">X</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="btn btn-add" onclick="aggiungiRiga()">+</button>
+
+    <datalist id="listaConti">
+        <option value="3050101500" label="CONTRIBUTI ENASARCO">
+        <option value="3070101700" label="EMOLUMENTI AMMINISTRATORI">
+    </datalist>
+    <datalist id="listaCdc">
+        <option value="24101" label="DCO">
+        <option value="21101" label="PRS">
+    </datalist>
+
+    <script>
+        const db = {
+            "3050101500": "CONTRIBUTI ENASARCO",
+            "3070101700": "EMOLUMENTI AMMINISTRATORI",
+            "24101": "DCO",
+            "21101": "PRS"
+        };
+
+        function aggiungiRiga() {
+            let tbody = document.querySelector("#tabellaMage tbody");
+            let row = tbody.insertRow();
+            row.innerHTML = `
+                <td><input list="listaConti" oninput="aggiornaDesc(this, 'conto')"></td><td><input type="text" class="descConto"></td>
+                <td><input list="listaCdc" oninput="aggiornaDesc(this, 'cdc')"></td><td><input type="text" class="descCdc"></td>
+                <td><input type="number"></td><td><input type="number"></td>
+                <td><input type="number"></td><td><input type="number"></td>
+                <td><button class="btn btn-del" onclick="eliminaRiga(this)">X</button></td>`;
+        }
+
+        function eliminaRiga(btn) { btn.closest('tr').remove(); }
+
+        function aggiornaDesc(input, tipo) {
+            let val = input.value;
+            let row = input.closest('tr');
+            if (db[val]) {
+                let target = tipo === 'conto' ? row.querySelector('.descConto') : row.querySelector('.descCdc');
+                target.value = db[val];
+            }
+        }
+
+        function caricaDati() { alert("Dati inviati correttamente."); }
+    </script>
+</body>
+</html>
